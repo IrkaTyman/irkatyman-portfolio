@@ -56,11 +56,13 @@ h1,h2,h3,p,figure { margin: 0; }
 .hero-copy > * { pointer-events: auto; }
 .hero-eyebrow { color: var(--accent); display: flex; align-items: start; gap: 10px; margin-bottom: 26px; text-transform: none; }
 .hero-eyebrow svg { flex: none; }
+.hero-role-swag { display: none; }
 .hero-title { font-size: clamp(4.5rem, 8.1vw, 8rem); max-width: 8em; }
 .hero-line { display: block; white-space: nowrap; }
 .hero-intro { color: var(--ink-secondary); max-width: 370px; font-size: clamp(1.05rem, 1.45vw, 1.25rem); line-height: 1.62; margin-top: 28px; }
-.hero-experience { display: inline-flex; align-items: center; gap: 7px; color: var(--hero-accent); margin-top: 7px; font: 500 .87rem/1.5 var(--mono); text-decoration: underline; text-underline-offset: .24em; }
-.hero-experience:hover { color: var(--ink); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 7px; }
+.hero-link { display: inline-flex; align-items: center; gap: 7px; color: var(--hero-accent); font: 500 .87rem/1.5 var(--mono); text-decoration: underline; text-underline-offset: .24em; }
+.hero-link:hover { color: var(--ink); }
 .hero-art { grid-area: art; align-self: center; position: relative; height: clamp(370px, 34vw, 492px); isolation: isolate; margin: 0 -7px 0 3px; }
 .art-grid { position: absolute; inset: 20px 6px 26px 0; background-image: radial-gradient(circle, var(--art-dots) .85px, transparent .9px); background-size: 16px 16px; border: 1px solid var(--art-line); border-radius: 16px; }
 .art-grid i { position: absolute; width: 12px; height: 12px; color: var(--art-ink); }

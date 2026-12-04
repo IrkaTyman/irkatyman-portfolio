@@ -1,14 +1,17 @@
 export const profile = {
-  role: 'Middle AI Backend Fullstack Ultra Frontend developer',
+  swagRole: 'Middle AI Backend Fullstack Ultra Frontend developer',
   email: 'tymanira2004@gmail.com',
   en: {
     name: 'Irina Tumanova',
     title: ['Irina','Tumanova'],
+    role: 'Middle Frontend Developer',
     intro: 'I build interfaces at Yandex Go. I work with React and TypeScript, automate localization, and improve frontend infrastructure.',
   },
   ru: {
     name: 'Ирина Туманова',
     title: ['Ирина','Туманова'],
+    role: 'Фронтенд-разработчица · Middle',
+    resume: '/assets/resume-ru.pdf',
     intro: 'Разрабатываю интерфейсы в Яндекс Go. Работаю с React и TypeScript, автоматизирую локализацию и улучшаю инфраструктуру фронтенда.',
   },
 };
@@ -37,7 +40,7 @@ export const copy = {
     story:'How I made it', contents:'In this story', previous:'Previous', next:'Next', close:'Close',
     full:'Read on Habr (in Russian)', hall:'Hall of fame', experience:'Experience', education:'Education',
     sayHi:'Say hello', message:'Get in touch to talk about a frontend role or an interesting project.',
-    copy:'Copy', copied:'Copied', copyError:'Select the address to copy it.',
+    copy:'Copy', copied:'Copied', copyError:'Select the address to copy it.', resume:'Download résumé',
     aboutIntro:'I build React interfaces, work on team tooling, and care about how software holds up as it grows. Away from the editor, I like climbing, dancing, and drawing.',
     subtitle:'Frontend developer', present:'Present', welcome:'Welcome.',
     welcomeBody:'Take a look around or try the drawing tools in the header.',
@@ -52,7 +55,7 @@ export const copy = {
     story:'Как я это сделала', contents:'В этом материале', previous:'Предыдущий', next:'Следующий', close:'Закрыть',
     full:'Читать на Хабре', hall:'Зал славы', experience:'Опыт', education:'Образование',
     sayHi:'На связи', message:'Напиши мне, чтобы обсудить вакансию во фронтенде или интересный проект.',
-    copy:'Копировать', copied:'Скопировано', copyError:'Выдели адрес, чтобы скопировать его.',
+    copy:'Копировать', copied:'Скопировано', copyError:'Выдели адрес, чтобы скопировать его.', resume:'Скачать резюме',
     aboutIntro:'Делаю интерфейсы на React, развиваю инструменты для команды и люблю задачи, в которых нужно подумать, как код будет жить дальше. Вне работы занимаюсь скалолазанием, танцую и рисую.',
     subtitle:'Фронтенд-разработчица', present:'сейчас', welcome:'Привет!',
     welcomeBody:'Посмотри, что здесь есть, или попробуй инструменты рисования в шапке.',

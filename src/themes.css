@@ -177,6 +177,9 @@
 
 [data-theme="swag"] .hero-copy { display: contents; }
 
+[data-theme="swag"] .hero-role { display: none; }
+[data-theme="swag"] .hero-role-swag { display: inline; }
+
 [data-theme="swag"] .hero-eyebrow {
   grid-area: eyebrow;
   width: fit-content;

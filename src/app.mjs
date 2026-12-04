@@ -53,6 +53,11 @@ const worksIn = key => works.filter(work => work.section === key);
 const { email } = profile;
 const tags = values => `<p class="tags">${values.map(value => `<span>${value}</span>`).join('')}</p>`;
 
+function resumeLink(className = 'action') {
+  const {resume} = profile[locale];
+  return resume ? `<a class="${className}" href="${resume}" download>${t.resume}${icon('down',16)}</a>` : '';
+}
+
 function header() {
   const alternate = locale === 'en' ? 'ru' : 'en';
   const translation = current.work ? workPath(alternate, current.work) : pagePath(alternate, current.page === 'missing' ? 'home' : current.page);
@@ -124,10 +129,13 @@ function home() {
   const person = profile[locale];
   return `<section class="hero shell">
     <div class="hero-copy">
-      <p class="meta hero-eyebrow" lang="en">${icon('star',15)}${profile.role}</p>
+      <p class="meta hero-eyebrow">${icon('star',15)}<span class="hero-role">${person.role}</span><span class="hero-role-swag" lang="en">${profile.swagRole}</span></p>
       <h1 class="display hero-title" data-letter-surface><span class="hero-line">${person.title[0]}</span> <span class="hero-line accent">${person.title[1]}</span></h1>
       <div class="hero-intro"><p>${person.intro}</p>
-        <a class="hero-experience" href="${pageLink('about')}#experience">${t.experience}${icon('arrow',15)}</a>
+        <div class="hero-links">
+          <a class="hero-link" href="${pageLink('about')}#experience">${t.experience}${icon('arrow',15)}</a>
+          ${resumeLink('hero-link')}
+        </div>
       </div>
     </div>
     <div class="hero-art">
@@ -206,6 +214,7 @@ function contactBlock({ heading = false, aboutLink = false } = {}) {
     <div class="email-row"><a href="mailto:${email}">${email}</a><button type="button" data-copy>${t.copy}</button></div>
     <p class="copy-status" role="status"></p>
     <div class="resource-links contact-links">
+      ${resumeLink()}
       ${social.map(([label,url,symbol]) => external(url,label,`${icon(symbol,17)}${label}`)).join('')}
       ${aboutLink ? action(pageLink('about'),t.about) : ''}
     </div>
