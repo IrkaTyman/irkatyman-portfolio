@@ -22,29 +22,35 @@ test('the playful role is visible only in the Swag theme', async ({ page }) => {
   await expect(role).toBeHidden();
 });
 
-test('the Russian résumé downloads from the Russian pages', async ({ page, request }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/ru');
-  const heroLink = page.locator('.hero').getByRole('link', { name: 'Скачать резюме' });
-  await expect(heroLink).toBeVisible();
-  const pendingDownload = page.waitForEvent('download');
-  await heroLink.click();
-  const download = await pendingDownload;
-  expect(download.suggestedFilename()).toBe('resume-ru.pdf');
-  expect(await download.failure()).toBeNull();
+for (const { locale, label, role } of [
+  { locale: 'ru', label: 'Скачать резюме', role: 'Фронтенд-разработчица · Middle' },
+  { locale: 'en', label: 'Download résumé', role: 'Middle Frontend Developer' },
+]) {
+  test(`the ${locale} pages link to the matching résumé`, async ({ page, request }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${locale}`);
+    const hero = page.locator('.hero');
+    await expect(hero.getByText(role, { exact: true })).toBeVisible();
+    const heroLink = hero.getByRole('link', { name: label });
+    const filename = `resume-${locale}.pdf`;
+    const path = `/assets/${filename}`;
+    await expect(heroLink).toBeVisible();
+    await expect(heroLink).toHaveAttribute('href', path);
+    const pendingDownload = page.waitForEvent('download');
+    await heroLink.click();
+    const download = await pendingDownload;
+    expect(download.suggestedFilename()).toBe(filename);
+    expect(await download.failure()).toBeNull();
 
-  const pdf = await request.get('/assets/resume-ru.pdf');
-  expect(pdf.ok()).toBe(true);
-  expect(pdf.headers()['content-type']).toBe('application/pdf');
+    const pdf = await request.get(path);
+    expect(pdf.ok()).toBe(true);
+    expect(pdf.headers()['content-type']).toBe('application/pdf');
 
-  for (const section of ['about', 'contact']) {
-    await page.goto(`/ru/${section}`);
-    await expect(page.getByRole('link', { name: 'Скачать резюме' })).toBeVisible();
-    await page.goto(`/en/${section}`);
-    await expect(page.locator('a[download]')).toHaveCount(0);
-  }
-
-  await page.goto('/en');
-  await expect(page.locator('.hero').getByText('Middle Frontend Developer', { exact: true })).toBeVisible();
-  await expect(page.locator('a[download]')).toHaveCount(0);
-});
+    for (const section of ['about', 'contact']) {
+      await page.goto(`/${locale}/${section}`);
+      const link = page.getByRole('link', { name: label });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', path);
+    }
+  });
+}

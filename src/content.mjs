@@ -5,6 +5,7 @@ export const profile = {
     name: 'Irina Tumanova',
     title: ['Irina','Tumanova'],
     role: 'Middle Frontend Developer',
+    resume: '/assets/resume-en.pdf',
     intro: 'I build interfaces at Yandex Go. I work with React and TypeScript, automate localization, and improve frontend infrastructure.',
   },
   ru: {
