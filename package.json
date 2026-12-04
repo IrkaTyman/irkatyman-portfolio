@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "node server.mjs",
     "build": "node build.mjs",
-    "preview": "node server.mjs dist"
+    "preview": "node server.mjs dist",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
   }
 }

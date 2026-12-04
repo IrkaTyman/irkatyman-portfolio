@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Canvas interaction fixture</title>
+  <style>
+    @font-face {
+      font-family: Fixture Mono;
+      src: url('/assets/plex-mono-500-cyrillic.woff2');
+      font-weight: 500;
+    }
+
+    :root { --hero-accent: #e3bb7d; --draw-cursor: white; }
+    body { margin: 0; }
+    main { height: 840px; position: relative; }
+    main[data-layout="tall"] { height: 2900px; }
+    h1 { margin: 0; position: absolute; top: 270px; left: 45px; font: 500 100px/1 'Fixture Mono', monospace; }
+    img { position: absolute; top: 310px; left: 20px; width: 340px; height: 95px; }
+    canvas { position: fixed; inset: 0; pointer-events: none; }
+    button { position: fixed; inset: 0 auto auto 0; }
+
+    @media (max-width: 570px) {
+      h1 { font-size: 25px; }
+      img { top: 260px; width: 95px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1 data-letter-surface hidden>ННННН</h1>
+    <img src="/assets/code.webp" data-ledge alt="" hidden>
+  </main>
+  <button type="button">Pause pointer</button>
+  <canvas id="surface"></canvas>
+  <script type="module">
+    import { createSurface } from '/surface.mjs';
+
+    const params = new URLSearchParams(location.search);
+    const layout = params.get('layout');
+    document.querySelector('main').dataset.layout = layout;
+    document.querySelector('h1').hidden = layout !== 'heading';
+    document.querySelector('img').hidden = layout !== 'photo';
+
+    const surface = createSurface(document.querySelector('canvas'));
+    surface.connect();
+    surface.setOption('tool', params.get('tool'));
+  </script>
+</body>
+</html>
