@@ -23,11 +23,11 @@ export const sections = {
     intro: { en: 'A place for my own projects and tools.', ru: 'Здесь будут мои проекты и инструменты.' },
   },
   create: {
-    number: '02', en: 'Create', ru: 'Статьи',
-    intro: { en: 'I write about what changes when teams rethink their frontend.', ru: 'Пишу о том, что меняется, когда команда пересматривает устройство фронтенда.' },
+    number: '02', en: 'Create', ru: 'Рассказываю',
+    intro: { en: 'I write about frontend engineering and teamwork and share recordings of my talks.', ru: 'Пишу о фронтенде и командной работе, делюсь записями выступлений.' },
   },
   explore: {
-    number: '03', en: 'Explore', ru: 'Личное',
+    number: '03', en: 'Explore', ru: 'Делюсь',
     intro: { en: 'A look back at my first experiments with the web.', ru: 'Возвращаюсь к своим первым экспериментам с вебом.' },
   },
 };
@@ -36,10 +36,10 @@ export const copy = {
   en: {
     home:'Home', about:'About', contact:'Contact', menu:'Menu', settings:'Screen settings',
     theme:'Theme', dark:'Dark', light:'Light', swag:'Swag', language:'English', mainNav:'Main navigation',
-    work:'Selected work', featured:'Featured', projects:'Projects', writing:'Writing', photos:'Photos',
+    work:'Selected work', featured:'Featured', projects:'Projects', writing:'Writing', videos:'Videos', photos:'Photos',
     all:'View all', making:'Making the project', read:'Read', backHome:'Home', note:'Note', article:'Article', project:'Project',
     story:'How I made it', contents:'In this story', previous:'Previous', next:'Next', close:'Close',
-    full:'Read on Habr (in Russian)', hall:'Hall of fame', experience:'Experience', education:'Education',
+    full:'Read on Habr (in Russian)', watch:'Watch on YouTube', video:'Video', hall:'Hall of fame', experience:'Experience', education:'Education',
     sayHi:'Say hello', message:'Get in touch to talk about a frontend role or an interesting project.',
     copy:'Copy', copied:'Copied', copyError:'Select the address to copy it.', resume:'Download résumé',
     aboutIntro:'I build React interfaces, work on team tooling, and care about how software holds up as it grows. Away from the editor, I like climbing, dancing, and drawing.',
@@ -51,10 +51,10 @@ export const copy = {
   ru: {
     home:'Главная', about:'Обо мне', contact:'Контакты', menu:'Меню', settings:'Инструменты рисования',
     theme:'Тема', dark:'Тёмная', light:'Светлая', swag:'Свэг', language:'Русский', mainNav:'Основная навигация',
-    work:'Избранное', featured:'Избранное', projects:'Проекты', writing:'Публикации', photos:'Скриншоты',
+    work:'Избранное', featured:'Избранное', projects:'Проекты', writing:'Публикации', videos:'Видео', photos:'Скриншоты',
     all:'Смотреть все', making:'О проекте', read:'Читать', backHome:'На главную', note:'Заметка', article:'Статья', project:'Проект',
     story:'Как я это сделала', contents:'В этом материале', previous:'Предыдущий', next:'Следующий', close:'Закрыть',
-    full:'Читать на Хабре', hall:'Зал славы', experience:'Опыт', education:'Образование',
+    full:'Читать на Хабре', watch:'Смотреть на YouTube', video:'Видео', hall:'Зал славы', experience:'Опыт', education:'Образование',
     sayHi:'На связи', message:'Напиши мне, чтобы обсудить вакансию во фронтенде или интересный проект.',
     copy:'Копировать', copied:'Скопировано', copyError:'Выдели адрес, чтобы скопировать его.', resume:'Скачать резюме',
     aboutIntro:'Делаю интерфейсы на React, развиваю инструменты для команды и люблю задачи, в которых нужно подумать, как код будет жить дальше. Вне работы занимаюсь скалолазанием, танцую и рисую.',
@@ -67,9 +67,16 @@ export const copy = {
 
 const pageSlugs = { home:'', code:'code', create:'create', explore:'explore', about:'about', contact:'contact' };
 
+export const talk = {
+  id:'yandex-subbotnik', section:'create', type:'videos',
+  en:['3,500 Keys Later: Automating Translations','Talk at Yandex Subbotnik'],
+  ru:['3500 ключей спустя: автоматизируем переводы','Выступление на Субботнике Яндекса'],
+  url:'https://www.youtube.com/watch?v=SER4n689vW0',
+};
+
 export const works = [
   {
-    id:'localization', section:'create', type:'writing', asset:'create',
+    id:'localization', section:'create', type:'writing', asset:'create', assetSize:[1672,941],
     url:'https://habr.com/ru/companies/yandex/articles/1019008/',
     cardTitle:{ en:'3,500 translation keys', ru:'3500 ключей переводов' },
     tags:['i18n','CI/CD','Yandex Go'],
@@ -83,6 +90,7 @@ export const works = [
     en:['Hi, I’m FSD. How can I help?','What made us try Feature-Sliced Design and how we changed the way we organized the frontend.'],
     ru:['Привет, я FSD, чем могу помочь?','Почему мы попробовали Feature-Sliced Design и как поменяли структуру фронтенд-проекта.'],
   },
+  talk,
   {
     id:'first-site', section:'explore', type:'writing', asset:'first-site', assetSize:[1200,376],
     tags:['HTML','CSS','Swag'],
@@ -160,12 +168,6 @@ export const education = {
     en:'Frontend developer and designer for the PIN-CODE team. We took first place in the teaching-quality analysis challenge at the Central Federal District Digital Breakthrough hackathon in 2024.',
     ru:'Фронтенд-разработчица и дизайнер в команде ПИН-КОД. В 2024 году мы заняли первое место в кейсе «Анализ качества преподавания» на окружном хакатоне ЦФО «Цифровой прорыв».',
   },
-};
-
-export const talk = {
-  title:{ en:'Talk at Yandex Subbotnik', ru:'Выступление на Субботнике Яндекса' },
-  description:{ en:'Recording on YouTube', ru:'Запись на YouTube' },
-  url:'https://www.youtube.com/watch?v=SER4n689vW0',
 };
 
 export const social = [

@@ -354,7 +354,7 @@
   border-radius: 1px 5px 3px 4px;
 }
 
-[data-theme="swag"] .postcard-create img { aspect-ratio: 1.15; }
+[data-theme="swag"] .postcard-create img { aspect-ratio: 16 / 9; }
 [data-theme="swag"] .postcard-explore img { aspect-ratio: 1.79; }
 
 [data-theme="swag"] .postcard-title {

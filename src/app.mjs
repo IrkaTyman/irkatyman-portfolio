@@ -48,7 +48,7 @@ const external = (url, label, content = label) => `<a href="${url}" ${outbound} 
 const action = (url, label, arrow = 'arrow') => `<a class="action" href="${url}">${label}${icon(arrow,16)}</a>`;
 const slug = index => `chapter-${index + 1}`;
 const formatDate = date => new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' }).format(new Date(date + '-01'));
-const workType = work => work.url ? t.article : work.type === 'projects' ? t.project : t.note;
+const workType = work => work.type === 'videos' ? t.video : work.url ? t.article : work.type === 'projects' ? t.project : t.note;
 const worksIn = key => works.filter(work => work.section === key);
 const { email } = profile;
 const tags = values => `<p class="tags">${values.map(value => `<span>${value}</span>`).join('')}</p>`;
@@ -96,7 +96,7 @@ function card(key) {
   const title = work?.cardTitle?.[locale] || work?.[locale][0] || t.projects;
   const href = work ? workLink(work) : pageLink(key);
   return `<a class="postcard postcard-${key}" href="${href}" ${work?.url ? outbound : ''} aria-label="${section.number} ${section[locale]} · ${title}">
-    <span class="postcard-top"><span>${section.number} / ${section[locale]}</span>${icon('diagonal',19)}</span>
+    <span class="postcard-top"><span><span class="postcard-index">${section.number} / </span>${section[locale]}</span>${icon('diagonal',19)}</span>
     ${cover(work?.asset || 'code',work?.assetSize,'eager')}
     <span class="postcard-title">${title}</span>
   </a>`;
@@ -105,12 +105,14 @@ function card(key) {
 function workTile(work) {
   const [title, description] = work[locale];
   const href = workLink(work);
-  const cta = work.url ? t.full : work.type === 'projects' ? t.making : t.read;
-  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''}">
+  const isVideo = work.type === 'videos';
+  const source = isVideo ? 'YouTube' : work.url ? 'Habr' : '';
+  const cta = isVideo ? t.watch : work.url ? t.full : work.type === 'projects' ? t.making : t.read;
+  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${work.id === 'localization' ? 'with-translation-cover' : ''}">
     ${work.asset ? `<a class="tile-art" href="${href}" ${work.url ? outbound : ''} tabindex="-1" aria-hidden="true">${cover(work.asset,work.assetSize)}</a>` : ''}
-    <div class="tile-body"><p class="meta">${workType(work)}${work.url ? ' · Habr' : ''}</p>
-    <h3><a href="${href}" ${work.url ? outbound : ''}>${title}</a></h3><p>${description}</p>
-    ${tags(work.tags)}
+    <div class="tile-body"><p class="meta">${workType(work)}${source ? ` · ${source}` : ''}</p>
+    <h3><a href="${href}" ${work.url ? outbound : ''}>${title}</a></h3>${isVideo ? '' : `<p>${description}</p>`}
+    ${work.tags ? tags(work.tags) : ''}
     <a class="action" href="${href}" ${work.url ? outbound : ''}>${cta}${icon(work.url ? 'diagonal' : 'arrow',16)}</a></div>
   </article>`;
 }
@@ -171,7 +173,7 @@ function sectionPage(key) {
   const section = sections[key];
   const items = worksIn(key);
   const count = group => group === 'photos' ? photos.length : items.filter(work => work.type === group).length;
-  const groups = (key === 'explore' ? ['writing','photos'] : ['projects','writing']).filter(count);
+  const groups = (key === 'explore' ? ['writing','photos'] : ['projects','writing','videos']).filter(count);
   return `<div class="shell inner-page" data-section="${key}">
     ${action(`${pageLink('home')}#${key}`,t.backHome,'left')}
     <div class="page-heading"><p class="meta section-index">${section.number} / ${section[locale]}</p>
@@ -244,7 +246,7 @@ function infoPage(key) {
       <div class="education"><h3>${education.name[locale]}</h3><p>${education.degree[locale]}</p><p>${education.details[locale]}</p></div>
     </section>
     <section id="hall" class="about-group"><h2 data-letter-surface>${t.hall}</h2><div class="index-items">
-      ${external(talk.url,talk.title[locale],`<strong>${talk.title[locale]}${icon('diagonal',17)}</strong><span>${talk.description[locale]}</span>`)}
+      ${external(talk.url,talk[locale][0],`<strong>${talk[locale][0]}${icon('diagonal',17)}</strong><span>${talk[locale][1]}</span>`)}
     </div></section>` : ''}
     ${contactBlock({ heading:about })}
     ${about ? '' : action(pageLink('about'),t.about)}
