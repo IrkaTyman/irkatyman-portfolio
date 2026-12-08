@@ -122,7 +122,7 @@ html:lang(ru) #create .section-heading .display { font-size: clamp(1.7rem,5vw,5.
   overflow: hidden;
   border-radius: 8px;
 }
-.with-compact-cover .tile-art img { height: auto; min-height: 0; aspect-ratio: 16 / 9; object-fit: contain; }
+.with-compact-cover .tile-art img { height: auto; min-height: 0; }
 .with-compact-cover .tile-body { flex: 1 1 18rem; min-width: 0; padding: 0; }
 .tile-body { padding: clamp(17px, 2.3vw, 27px); }
 .tile-body > .meta { color: var(--section); font-size: .69rem; }

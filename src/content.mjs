@@ -111,7 +111,7 @@ export const works = [
     },
   },
   {
-    id:'japan-2026', section:'explore', type:'writing',
+    id:'japan-2026', section:'explore', type:'writing', asset:'japan-2026', assetSize:[800,600], compactCover:true,
     url:'https://vas3k.club/post/31649/',
     source:{ en:'Vas3k Club', ru:'Вастрик.Клуб' },
     en:['Japan 2026: Costs, places, and lessons learned','Expenses, places, and impressions from a 17-day trip to Japan with friends.'],

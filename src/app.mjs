@@ -107,7 +107,8 @@ function workTile(work) {
   const isVideo = work.type === 'videos';
   const source = workSource(work);
   const cta = isVideo ? t.watch : source === 'Habr' ? t.full : work.type === 'projects' ? t.making : t.read;
-  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${work.asset && work.section === 'create' ? 'with-compact-cover' : ''}">
+  const compactCover = work.asset && (work.section === 'create' || work.compactCover);
+  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${compactCover ? 'with-compact-cover' : ''}">
     ${work.asset ? `<a class="tile-art" href="${href}" ${work.url ? outbound : ''} tabindex="-1" aria-hidden="true">${cover(work.asset,work.assetSize)}</a>` : ''}
     <div class="tile-body"><p class="meta">${workType(work)}${source ? ` · ${source}` : ''}</p>
     <h3><a href="${href}" ${work.url ? outbound : ''}>${title}</a></h3>${isVideo ? '' : `<p>${description}</p>`}
