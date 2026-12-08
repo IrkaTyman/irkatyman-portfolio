@@ -49,7 +49,7 @@ const action = (url, label, arrow = 'arrow') => `<a class="action" href="${url}"
 const slug = index => `chapter-${index + 1}`;
 const formatDate = date => new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' }).format(new Date(date + '-01'));
 const workType = work => work.type === 'videos' ? t.video : work.url ? t.article : work.type === 'projects' ? t.project : t.note;
-const workSource = work => work.type === 'videos' ? 'YouTube' : work.url ? 'Habr' : '';
+const workSource = work => work.source?.[locale] ?? (work.type === 'videos' ? 'YouTube' : work.url ? 'Habr' : '');
 const worksIn = key => works.filter(work => work.section === key);
 const { email } = profile;
 const tags = values => `<p class="tags">${values.map(value => `<span>${value}</span>`).join('')}</p>`;
@@ -106,7 +106,7 @@ function workTile(work) {
   const href = workLink(work);
   const isVideo = work.type === 'videos';
   const source = workSource(work);
-  const cta = isVideo ? t.watch : work.url ? t.full : work.type === 'projects' ? t.making : t.read;
+  const cta = isVideo ? t.watch : source === 'Habr' ? t.full : work.type === 'projects' ? t.making : t.read;
   return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${work.asset && work.section === 'create' ? 'with-compact-cover' : ''}">
     ${work.asset ? `<a class="tile-art" href="${href}" ${work.url ? outbound : ''} tabindex="-1" aria-hidden="true">${cover(work.asset,work.assetSize)}</a>` : ''}
     <div class="tile-body"><p class="meta">${workType(work)}${source ? ` · ${source}` : ''}</p>

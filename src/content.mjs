@@ -28,7 +28,7 @@ export const sections = {
   },
   explore: {
     number: '03', en: 'Explore', ru: 'Делюсь',
-    intro: { en: 'A look back at my first experiments with the web.', ru: 'Возвращаюсь к своим первым экспериментам с вебом.' },
+    intro: { en: 'My first website and notes from my travels.', ru: 'Мой первый сайт и заметки из поездок.' },
   },
 };
 
@@ -109,6 +109,13 @@ export const works = [
         ['Чуть больше свэга','Старый скриншот вернулся в это портфолио. Рваный баннер, яркие обводки и кривые карточки в теме Swag выросли из того, как я собирала ту первую страницу.'],
       ],
     },
+  },
+  {
+    id:'japan-2026', section:'explore', type:'writing',
+    url:'https://vas3k.club/post/31649/',
+    source:{ en:'Vas3k Club', ru:'Вастрик.Клуб' },
+    en:['Japan 2026: Costs, places, and lessons learned','Expenses, places, and impressions from a 17-day trip to Japan with friends.'],
+    ru:['Япония 2026: деньги, места, сборник опыта','Расходы, места и впечатления из 17-дневной поездки в Японию с друзьями.'],
   },
 ];
 
