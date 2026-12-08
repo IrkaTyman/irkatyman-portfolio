@@ -95,6 +95,13 @@ export const works = [
   },
   talk,
   {
+    id:'japan-2026', section:'explore', type:'writing', asset:'japan-2026', assetSize:[800,600], compactCover:true,
+    url:'https://vas3k.club/post/31649/',
+    source:{ en:'Vas3k Club', ru:'Вастрик.Клуб' },
+    en:['Japan 2026: Costs, places, and lessons learned','Expenses, places, and impressions from a 17-day trip to Japan with friends.'],
+    ru:['Япония 2026: деньги, места, сборник опыта','Расходы, места и впечатления из 17-дневной поездки в Японию с друзьями.'],
+  },
+  {
     id:'first-site', section:'explore', type:'writing', asset:'first-site', assetSize:[1200,376],
     tags:['HTML','CSS','Swag'],
     en:['My first website','I made it in eighth grade, in a computer class where I was meant to practice using Word.','my-first-website'],
@@ -109,13 +116,6 @@ export const works = [
         ['Чуть больше свэга','Старый скриншот вернулся в это портфолио. Рваный баннер, яркие обводки и кривые карточки в теме Swag выросли из того, как я собирала ту первую страницу.'],
       ],
     },
-  },
-  {
-    id:'japan-2026', section:'explore', type:'writing', asset:'japan-2026', assetSize:[800,600], compactCover:true,
-    url:'https://vas3k.club/post/31649/',
-    source:{ en:'Vas3k Club', ru:'Вастрик.Клуб' },
-    en:['Japan 2026: Costs, places, and lessons learned','Expenses, places, and impressions from a 17-day trip to Japan with friends.'],
-    ru:['Япония 2026: деньги, места, сборник опыта','Расходы, места и впечатления из 17-дневной поездки в Японию с друзьями.'],
   },
 ];
 
