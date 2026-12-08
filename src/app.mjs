@@ -1,5 +1,5 @@
 import {
-  assetPath, copy, education, experience, pageKeys, pagePath, photos, profile, resolveRoute, sections, social, talk, works, workPath,
+  assetPath, copy, education, experience, pageKeys, pagePath, profile, resolveRoute, sections, social, talk, works, workPath,
 } from './content.mjs';
 import { createSurface, tools, cans, flows, palettes } from './surface.mjs';
 import { animateCharacters } from './characters.mjs';
@@ -32,7 +32,7 @@ const app = document.querySelector('#app');
 const surface = createSurface(document.querySelector('#surface'));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const compactNav = matchMedia('(max-width: 820px)');
-let current, locale, t, galleryIndex, headerPanel;
+let current, locale, t, headerPanel;
 let theme = root.dataset.theme || 'dark';
 let characterCleanup = () => {};
 let welcomeSeen = false;
@@ -163,24 +163,18 @@ function home() {
   </div>`;
 }
 
-function gallery() {
-  return `<div class="gallery-grid">${photos.map((photo,index) => `<button type="button" class="photo-thumb" data-photo="${index}" aria-label="${photo[locale]}">
-    ${cover(photo.asset,[photo.width,photo.height])}
-    <span>${photo[locale]}</span></button>`).join('')}</div>`;
-}
-
 function sectionPage(key) {
   const section = sections[key];
   const items = worksIn(key);
-  const count = group => group === 'photos' ? photos.length : items.filter(work => work.type === group).length;
-  const groups = (key === 'explore' ? ['writing','photos'] : ['projects','writing','videos']).filter(count);
+  const count = group => items.filter(work => work.type === group).length;
+  const groups = ['projects','writing','videos'].filter(count);
   return `<div class="shell inner-page" data-section="${key}">
     ${action(`${pageLink('home')}#${key}`,t.backHome,'left')}
     <div class="page-heading"><p class="meta section-index">${section.number} / ${section[locale]}</p>
     <h1 class="display" data-letter-surface>${section[locale]}</h1><p>${section.intro[locale]}</p></div>
     ${groups.length ? `<nav class="anchor-nav" aria-label="${section[locale]}">${groups.map(group => action('#' + group,`${t[group]} (${count(group)})`,'down')).join('')}</nav>` : ''}
     ${groups.map(group => `<section class="index-group" id="${group}"><h2 class="index-heading" data-letter-surface>${t[group]}</h2>
-    ${group === 'photos' ? gallery() : `<div class="index-items">${items.filter(work => work.type === group).map(workTile).join('')}</div>`}</section>`).join('')}
+    <div class="index-items">${items.filter(work => work.type === group).map(workTile).join('')}</div></section>`).join('')}
   </div>`;
 }
 
@@ -253,31 +247,12 @@ function infoPage(key) {
   </div>`;
 }
 
-function dialogs() {
+function welcomeDialog() {
   return `<dialog class="welcome-dialog dialog" id="welcome" aria-labelledby="welcome-title">
     <button class="dialog-close" type="button" data-close aria-label="${t.close}">${icon('close')}</button>
     <span class="brand-mark">${icon('star',20)}</span><h2 id="welcome-title">${t.welcome}</h2><p>${t.welcomeBody}</p>
     <button type="button" class="primary-button" data-welcome-action autofocus>${t.start}${icon('arrow',17)}</button>
-  </dialog>
-  <dialog class="gallery-dialog dialog" id="gallery" aria-label="${t.photos}">
-    <button class="dialog-close" type="button" data-close aria-label="${t.close}" autofocus>${icon('close')}</button>
-    <figure><img id="gallery-image" alt=""><figcaption class="gallery-caption"><div id="gallery-description" aria-live="polite"></div>
-    ${photos.length > 1 ? `<div class="gallery-controls"><button type="button" data-gallery-step="-1" aria-label="${t.photoPrev}">${icon('left')}</button>
-    <button type="button" data-gallery-step="1" aria-label="${t.photoNext}">${icon('arrow')}</button></div>` : ''}</figcaption></figure>
   </dialog>`;
-}
-
-function showPhoto(index) {
-  if (!photos.length) return;
-  const dialog = document.querySelector('#gallery');
-  galleryIndex = (index + photos.length) % photos.length;
-  const photo = photos[galleryIndex];
-  const title = photo[locale];
-  const image = document.querySelector('#gallery-image');
-  image.src = assetPath(photo.asset);
-  image.alt = title;
-  document.querySelector('#gallery-description').innerHTML = `<strong>${title}</strong><span class="meta">${photo.context[locale]}${photos.length > 1 ? ` · ${galleryIndex + 1} / ${photos.length}` : ''}</span>`;
-  if (!dialog.open) dialog.showModal();
 }
 
 function renderSettings() {
@@ -356,7 +331,7 @@ function render() {
     : sections[current.page] ? sectionPage(current.page)
     : ['about','contact'].includes(current.page) ? infoPage(current.page)
     : `<div class="shell inner-page"><h1 class="display">404</h1><p>${t.notFound}</p>${action(pageLink('home'),t.home,'left')}</div>`;
-  app.innerHTML = `${header()}<main id="main" tabindex="-1">${content}</main><footer class="shell footer"><a href="${pageLink('home')}">${name}</a><span>${t.subtitle}</span></footer>${dialogs()}`;
+  app.innerHTML = `${header()}<main id="main" tabindex="-1">${content}</main><footer class="shell footer"><a href="${pageLink('home')}">${name}</a><span>${t.subtitle}</span></footer>${welcomeDialog()}`;
   surface.connect();
   characterCleanup = animateCharacters();
   const welcome = document.querySelector('#welcome');
@@ -446,17 +421,9 @@ app.addEventListener('click', async event => {
   if (target.closest('[data-clear]')) surface.clear();
   if (target.closest('[data-close],[data-welcome-action]')) {
     const dialog = target.closest('dialog');
-    if (dialog.id === 'welcome') markWelcomeSeen();
+    markWelcomeSeen();
     dialog.close();
   }
-  if (target.matches('dialog') && target.id !== 'welcome') target.close();
-  const thumbnail = target.closest('[data-photo]');
-  if (thumbnail) {
-    thumbnail.focus({ preventScroll:true });
-    showPhoto(Number(thumbnail.dataset.photo));
-  }
-  const step = target.closest('[data-gallery-step]');
-  if (step) showPhoto(galleryIndex + Number(step.dataset.galleryStep));
   const copyButton = target.closest('[data-copy]');
   if (copyButton) {
     const status = copyButton.closest('.contact-block').querySelector('.copy-status');
@@ -482,10 +449,6 @@ document.addEventListener('click', event => {
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && headerPanel) setHeaderPanel(null,true);
-  if (document.querySelector('#gallery').open && ['ArrowLeft','ArrowRight'].includes(event.key)) {
-    event.preventDefault();
-    showPhoto(galleryIndex + (event.key === 'ArrowLeft' ? -1 : 1));
-  }
 });
 
 document.addEventListener('focusin', event => {

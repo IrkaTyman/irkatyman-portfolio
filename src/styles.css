@@ -152,13 +152,6 @@ html:lang(ru) .inner-page[data-section="create"] .page-heading .display { font-s
 .index-group { padding-top: 44px; margin-top: 34px; border-top: 1px solid var(--line); }
 .index-heading, .about-group h2 { font-size: clamp(2rem,4vw,3.8rem); letter-spacing: -.065em; line-height: 1.1; margin-bottom: 21px; }
 .index-items { max-width: 900px; }
-.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.gallery-grid:has(.photo-thumb:only-child) { grid-template-columns: minmax(0,1fr); max-width: 520px; }
-.photo-thumb { background: var(--panel); text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
-.photo-thumb:hover { border-color: var(--section); }
-.photo-thumb img { height: auto; aspect-ratio: 1.18; object-fit: cover; }
-.photo-thumb:only-child img { aspect-ratio: 2.7; object-fit: contain; background: #000; }
-.photo-thumb span { display: block; padding: 8px 10px; font: .79rem/1.4 var(--mono); }
 .work-cover { max-width: 960px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
 .work-cover img { width: 100%; height: auto; max-height: 590px; object-fit: cover; }
 .resource-links { display: flex; gap: 0 16px; flex-wrap: wrap; padding-top: 13px; }
@@ -219,20 +212,11 @@ html:lang(ru) .inner-page[data-section="create"] .page-heading .display { font-s
 .dialog-close:hover { color: var(--ink); border-color: var(--ink); }
 .welcome-dialog { width: 350px; inset: auto max(18px, calc((100vw - 1280px) / 2)) 22px auto; margin: 0; padding: 20px; background: var(--panel-raised); }
 .welcome-dialog::backdrop { background: var(--welcome-backdrop); }
-.welcome-dialog .dialog-close, .gallery-dialog .dialog-close { position: absolute; right: 12px; top: 12px; }
+.welcome-dialog .dialog-close { position: absolute; right: 12px; top: 12px; }
 .welcome-dialog h2 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.055em; margin: 12px 0 7px; }
 .welcome-dialog p { color: var(--muted); font-size: .93rem; }
 .primary-button { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 0 12px; min-height: 39px; border-radius: 6px; color: var(--on-accent); background: var(--accent); border: 1px solid transparent; font: 500 .81rem/1 var(--mono); }
 .primary-button:hover { background: var(--accent-hover); }
-.gallery-dialog { width: max-content; max-width: min(calc(100vw - 28px), 890px); }
-.gallery-dialog figure { width: min(74vw, 690px); }
-.gallery-dialog figure img { max-height: min(70dvh, 660px); height: min(65dvh, 610px); object-fit: contain; background: #0a0a0d; }
-.gallery-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; }
-.gallery-caption strong, .gallery-caption span { display: block; }
-.gallery-caption span { color: var(--muted); }
-.gallery-controls { display: flex; gap: 6px; }
-.gallery-controls button { display: grid; place-items: center; width: 39px; height: 39px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; }
-.gallery-controls button:hover { color: var(--hero-accent); }
 
 .header-popover { position: absolute; max-height: calc(100dvh - var(--header) - 12px); overflow-y: auto; right: 0; top: calc(100% + 13px); background: var(--panel-raised); border: 1px solid var(--line-raised); border-radius: 11px; padding: 15px; box-shadow: var(--pop-shadow); }
 .mobile-nav { display: none; width: min(216px, calc(100vw - 28px)); gap: 2px; padding: 7px; }
@@ -309,7 +293,6 @@ html:lang(ru) .inner-page[data-section="create"] .page-heading .display { font-s
   .home-section { gap: 25px; grid-template-columns: minmax(0,.57fr) minmax(0,1fr); }
   .work-tile.with-art { grid-template-columns: 1fr; }
   .tile-art img { min-height: 0; height: 205px; }
-  .gallery-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 570px) {
   .header-actions { gap: 3px; }
@@ -328,9 +311,6 @@ html:lang(ru) .inner-page[data-section="create"] .page-heading .display { font-s
   .tile-body h3 + p { font-size: .94rem; }
   .inner-page { padding-block: 25px 46px; }
   .page-heading .display { font-size: clamp(3.45rem,13vw,6.35rem); }
-  .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .gallery-dialog figure { width: calc(100vw - 28px); }
-  .gallery-dialog figure img { height: min(60dvh, 540px); }
   .story { grid-template-columns: 1fr; gap: 22px; }
   .story-nav { position: static; }
   .story-text { grid-column: 1; }

@@ -11,7 +11,7 @@ export const profile = {
   ru: {
     name: 'Ирина Туманова',
     title: ['Ирина','Туманова'],
-    role: 'Фронтенд-разработчица · Middle',
+    role: 'Фронтенд-разработчик · Middle',
     resume: '/assets/resume-ru.pdf',
     intro: 'Разрабатываю интерфейсы в Яндекс Go. Работаю с React и TypeScript, автоматизирую все вокруг и улучшаю инфраструктуру фронтенда.',
   },
@@ -36,7 +36,7 @@ export const copy = {
   en: {
     home:'Home', about:'About', contact:'Contact', menu:'Menu', settings:'Screen settings',
     theme:'Theme', dark:'Dark', light:'Light', swag:'Swag', language:'English', mainNav:'Main navigation',
-    work:'Selected work', featured:'Featured', projects:'Projects', writing:'Writing', videos:'Videos', photos:'Photos',
+    work:'Selected work', featured:'Featured', projects:'Projects', writing:'Writing', videos:'Videos',
     all:'View all', making:'Making the project', read:'Read', backHome:'Home', note:'Note', article:'Article', project:'Project',
     story:'How I made it', contents:'In this story', previous:'Previous', next:'Next', close:'Close',
     full:'Read on Habr (in Russian)', watch:'Watch on YouTube', video:'Video', hall:'Hall of fame', experience:'Experience', education:'Education',
@@ -45,22 +45,22 @@ export const copy = {
     aboutIntro:'I build React interfaces, work on team tooling, and care about how software holds up as it grows. Away from the editor, I like climbing, dancing, and drawing.',
     subtitle:'Frontend developer', present:'Present', welcome:'Welcome.',
     welcomeBody:'Take a look around or try the drawing tools in the header.',
-    start:'Explore', photoPrev:'Previous photo', photoNext:'Next photo',
+    start:'Explore',
     material:'Tool', can:'Can', flow:'Flow', colour:'Colour', clear:'Clear the screen', notFound:'This page has moved or doesn’t exist.',
   },
   ru: {
     home:'Главная', about:'Обо мне', contact:'Контакты', menu:'Меню', settings:'Инструменты рисования',
     theme:'Тема', dark:'Тёмная', light:'Светлая', swag:'Свэг', language:'Русский', mainNav:'Основная навигация',
-    work:'Избранное', featured:'Избранное', projects:'Проекты', writing:'Публикации', videos:'Видео', photos:'Скриншоты',
+    work:'Избранное', featured:'Избранное', projects:'Проекты', writing:'Публикации', videos:'Видео',
     all:'Смотреть все', making:'О проекте', read:'Читать', backHome:'На главную', note:'Заметка', article:'Статья', project:'Проект',
     story:'Как я это сделала', contents:'В этом материале', previous:'Предыдущий', next:'Следующий', close:'Закрыть',
     full:'Читать на Хабре', watch:'Смотреть на YouTube', video:'Видео', hall:'Зал славы', experience:'Опыт', education:'Образование',
     sayHi:'На связи', message:'Напиши мне, чтобы обсудить вакансию во фронтенде или интересный проект.',
     copy:'Копировать', copied:'Скопировано', copyError:'Выдели адрес, чтобы скопировать его.', resume:'Скачать резюме',
     aboutIntro:'Делаю интерфейсы на React, развиваю инструменты для команды и люблю задачи, в которых нужно подумать, как код будет жить дальше. Вне работы занимаюсь скалолазанием, танцую и рисую.',
-    subtitle:'Фронтенд-разработчица', present:'сейчас', welcome:'Привет!',
+    subtitle:'Фронтенд-разработчик', present:'сейчас', welcome:'Привет!',
     welcomeBody:'Посмотри, что здесь есть, или попробуй инструменты рисования в шапке.',
-    start:'Смотреть', photoPrev:'Предыдущий снимок', photoNext:'Следующий снимок',
+    start:'Смотреть',
     material:'Инструмент', can:'Курсор', flow:'Поведение нити', colour:'Цвет', clear:'Очистить экран', notFound:'Эта страница переехала или её больше нет.',
   },
 };
@@ -109,15 +109,11 @@ export const works = [
   },
 ];
 
-export const photos = [
-  { asset:'first-site', width:1200, height:376, en:'The banner from my first website', ru:'Шапка моего первого сайта', context:{ en:'Eighth grade', ru:'Восьмой класс' } },
-];
-
 export const experience = [
   {
     start:'2024-08',
     company:{ en:'Yandex Go', ru:'Яндекс Go' },
-    role:{ en:'Frontend developer at Yandex', ru:'Разработчица интерфейсов в Яндексе' },
+    role:{ en:'Frontend developer at Yandex', ru:'Разработчик интерфейсов в Яндексе' },
     bullets:{
       en:[
         'Automated localization. The team reduced the number of keys without translation tickets from 3,376 to 171.',
@@ -136,7 +132,7 @@ export const experience = [
   {
     start:'2021-10', end:'2024-08',
     company:{ en:'VR Supersonic', ru:'VR Supersonic' },
-    role:{ en:'Frontend developer', ru:'Фронтенд-разработчица' },
+    role:{ en:'Frontend developer', ru:'Фронтенд-разработчик' },
     bullets:{
       en:[
         'Introduced Feature-Sliced Design and migrated roughly 60% of the code. Set up unit testing and covered the admin panel.',
@@ -152,7 +148,7 @@ export const experience = [
   {
     start:'2023-06', end:'2023-08',
     company:{ en:'Ochen Interesno', ru:'Очень Интересно' },
-    role:{ en:'Frontend intern', ru:'Стажёрка во фронтенде' },
+    role:{ en:'Frontend intern', ru:'Стажер во фронтенде' },
     bullets:{
       en:['Built a React and TypeScript landing page and worked on a multipage Angular site with a team of five frontend developers.'],
       ru:['Разработала лендинг на React и TypeScript, участвовала в разработке многостраничного сайта на Angular в команде из пяти фронтендеров.'],
@@ -166,7 +162,7 @@ export const education = {
   degree:{ en:'BSc in Software Engineering, 2026', ru:'Бакалавриат, программная инженерия, 2026' },
   details:{
     en:'Frontend developer and designer for the PIN-CODE team. We took first place in the teaching-quality analysis challenge at the Central Federal District Digital Breakthrough hackathon in 2024.',
-    ru:'Фронтенд-разработчица и дизайнер в команде ПИН-КОД. В 2024 году мы заняли первое место в кейсе «Анализ качества преподавания» на окружном хакатоне ЦФО «Цифровой прорыв».',
+    ru:'Фронтенд-разработчик и дизайнер в команде ПИН-КОД. В 2024 году мы заняли первое место в кейсе «Анализ качества преподавания» на окружном хакатоне ЦФО «Цифровой прорыв».',
   },
 };
 

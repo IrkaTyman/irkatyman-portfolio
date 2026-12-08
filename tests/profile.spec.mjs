@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 test('the playful role is visible only in the Swag theme', async ({ page }) => {
   await page.goto('/ru');
   const hero = page.locator('.hero');
-  const role = hero.getByText('Фронтенд-разработчица · Middle', { exact: true });
+  const role = hero.getByText('Фронтенд-разработчик · Middle', { exact: true });
   const playful = hero.getByText('Middle AI Backend Fullstack Ultra Frontend developer', { exact: true });
   await expect(role).toBeVisible();
   await expect(playful).toBeHidden();
@@ -23,7 +23,7 @@ test('the playful role is visible only in the Swag theme', async ({ page }) => {
 });
 
 for (const { locale, label, role } of [
-  { locale: 'ru', label: 'Скачать резюме', role: 'Фронтенд-разработчица · Middle' },
+  { locale: 'ru', label: 'Скачать резюме', role: 'Фронтенд-разработчик · Middle' },
   { locale: 'en', label: 'Download résumé', role: 'Middle Frontend Developer' },
 ]) {
   test(`the ${locale} pages link to the matching résumé`, async ({ page, request }) => {
