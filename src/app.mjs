@@ -40,9 +40,12 @@ let welcomeHandled = false;
 let copyTimer;
 try { welcomeSeen = Boolean(localStorage.getItem('kir-welcome-seen')); } catch {}
 
+const basePath = new URL('.', import.meta.url).pathname.slice(0, -1);
+const sitePath = path => basePath + path;
+const routePath = pathname => pathname.slice(basePath.length);
 const labelFor = key => sections[key]?.[locale] || t[key];
-const pageLink = key => pagePath(locale, key);
-const workLink = work => work.url || workPath(locale,work);
+const pageLink = key => sitePath(pagePath(locale, key));
+const workLink = work => work.url || sitePath(workPath(locale,work));
 const outbound = 'target="_blank" rel="noopener noreferrer"';
 const external = (url, label, content = label) => `<a href="${url}" ${outbound} aria-label="${label}">${content}</a>`;
 const action = (url, label, arrow = 'arrow') => `<a class="action" href="${url}">${label}${icon(arrow,16)}</a>`;
@@ -56,7 +59,7 @@ const tags = values => `<p class="tags">${values.map(value => `<span>${value}</s
 
 function resumeLink(className = 'action') {
   const {resume} = profile[locale];
-  return resume ? `<a class="${className}" href="${resume}" download>${t.resume}${icon('down',16)}</a>` : '';
+  return resume ? `<a class="${className}" href="${sitePath(resume)}" download>${t.resume}${icon('down',16)}</a>` : '';
 }
 
 function header() {
@@ -73,7 +76,7 @@ function header() {
         <button class="menu-toggle" type="button" data-panel-toggle="menu" aria-label="${t.menu}" aria-expanded="false" aria-controls="menu-panel">${icon('menu',18)}</button>
         <nav class="header-popover mobile-nav" id="menu-panel" aria-label="${t.mainNav}" hidden>${links}</nav>
         <div class="header-social">${social.slice(0,2).map(([label,url,symbol]) => external(url,label,icon(symbol,17))).join('')}</div>
-        <a class="language" href="${translation}" lang="${alternate}" hreflang="${alternate}" aria-label="${copy[alternate].language}">${icon('globe',16)}${alternate.toUpperCase()}</a>
+        <a class="language" href="${sitePath(translation)}" lang="${alternate}" hreflang="${alternate}" aria-label="${copy[alternate].language}">${icon('globe',16)}${alternate.toUpperCase()}</a>
         <button class="theme-toggle" type="button" data-panel-toggle="theme" aria-label="${t.theme} — ${t[theme]}" title="${t.theme} — ${t[theme]}" aria-expanded="false" aria-controls="theme-panel">${themeButtonText()}</button>
         <div class="header-popover theme-panel" id="theme-panel" role="group" aria-labelledby="theme-title" hidden>
           <h2 class="meta" id="theme-title">${t.theme}</h2>
@@ -88,7 +91,7 @@ function header() {
 
 function cover(asset, size, loading = 'lazy', alt = '') {
   const [width,height] = size || [840,840];
-  return `<img src="${assetPath(asset)}" alt="${alt}" width="${width}" height="${height}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} data-ledge>`;
+  return `<img src="${sitePath(assetPath(asset))}" alt="${alt}" width="${width}" height="${height}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} data-ledge>`;
 }
 
 function card(work) {
@@ -317,7 +320,7 @@ function markWelcomeSeen() {
 function render() {
   clearTimeout(copyTimer);
   characterCleanup();
-  current = resolveRoute(location.pathname);
+  current = resolveRoute(routePath(location.pathname));
   locale = current.locale;
   t = copy[locale];
   headerPanel = null;
@@ -372,7 +375,8 @@ let entryNumber = 0;
 const newScrollKey = () => `${performance.timeOrigin}:${entryNumber++}`;
 let scrollKey = history.state?.scrollKey ?? newScrollKey();
 history.scrollRestoration = 'manual';
-const initialUrl = location.pathname === '/' ? pagePath('ru','home') + location.search + location.hash : location.href;
+const initialPath = routePath(location.pathname);
+const initialUrl = initialPath === '' || initialPath === '/' ? sitePath(pagePath('ru','home')) + location.search + location.hash : location.href;
 history.replaceState({ ...history.state, scrollKey },'',initialUrl);
 
 function navigate(href) {
@@ -391,7 +395,7 @@ window.addEventListener('popstate', event => {
   scrollPositions.set(scrollKey,window.scrollY);
   scrollKey = event.state?.scrollKey ?? newScrollKey();
   if (event.state?.scrollKey === undefined) history.replaceState({ ...event.state, scrollKey },'');
-  const next = resolveRoute(location.pathname);
+  const next = resolveRoute(routePath(location.pathname));
   if (next.locale !== locale || next.work !== current.work || next.page !== current.page) render();
   scrollToRoute(location.hash,{ savedTop:scrollPositions.get(scrollKey) });
 });
@@ -401,7 +405,7 @@ app.addEventListener('click', async event => {
   const anchor = target.closest('a[href]');
   if (anchor && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !anchor.target && !anchor.hasAttribute('download')) {
     const url = new URL(anchor.href);
-    if (url.origin === location.origin && /^\/(en|ru)(\/|$)/.test(url.pathname)) {
+    if (url.origin === location.origin && url.pathname.startsWith(`${basePath}/`) && /^\/(en|ru)(\/|$)/.test(routePath(url.pathname))) {
       event.preventDefault();
       if (anchor.closest('#menu-panel')) setHeaderPanel(null);
       navigate(url);
