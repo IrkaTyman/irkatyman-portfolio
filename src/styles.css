@@ -78,13 +78,12 @@ h1,h2,h3,p,figure { margin: 0; }
 .postcard { --lift: 0px; position: absolute; top: var(--top); left: var(--left); width: 39%; max-width: 245px; min-width: 140px; color: var(--card-ink); background: var(--card); padding: 11px; border-radius: 13px; z-index: var(--order); box-shadow: var(--card-shadow); transform: translateY(var(--lift)) rotate(var(--angle)); transition: transform .24s ease, box-shadow .22s ease; }
 .postcard:is(:hover, :focus-visible) { --lift: -12px; z-index: 5; box-shadow: var(--card-shadow-hover); }
 .postcard:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-.postcard-code { --card: var(--card-code); --angle: -12deg; --left: 5%; --top: 26%; --order: 1; }
-.postcard-create { --card: var(--card-create); --angle: 5deg; --left: 34%; --top: 16%; --order: 2; }
-.postcard-explore { --card: var(--card-explore); --angle: 15deg; --left: 59%; --top: 28%; --order: 3; }
+.postcard-localization { --card: var(--card-code); --angle: -12deg; --left: 5%; --top: 26%; --order: 1; }
+.postcard-fsd { --card: var(--card-create); --angle: 5deg; --left: 34%; --top: 16%; --order: 2; }
+.postcard-yandex-subbotnik { --card: var(--card-explore); --angle: 15deg; --left: 59%; --top: 28%; --order: 3; }
 .postcard-top { display: flex; align-items: center; justify-content: space-between; gap: 3px; font: 500 .71rem/1 var(--mono); text-transform: uppercase; letter-spacing: .025em; padding: 0 2px 6px; white-space: nowrap; }
-.postcard img { object-fit: cover; width: 100%; height: auto; aspect-ratio: 1.09; border-radius: 7px; background: var(--soft); }
-.postcard-create img { aspect-ratio: 16 / 9; }
-.postcard-explore img, .with-banner .tile-art img { object-fit: contain; background: #000; }
+.postcard img { object-fit: contain; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 7px; background: var(--soft); }
+.with-banner .tile-art img { object-fit: contain; background: #000; }
 .postcard-title { display: block; font-size: clamp(.85rem, 1.38vw, 1.25rem); line-height: 1.17; font-weight: 800; letter-spacing: -.045em; padding: 8px 2px 1px; }
 .hero-nav { grid-area: nav; align-self: start; display: flex; align-items: center; gap: 8px; margin-top: 37px; }
 .hero-nav a { display: flex; min-height: 43px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); font: 500 .82rem/1 var(--mono); white-space: nowrap; }
@@ -109,22 +108,22 @@ html:lang(ru) #create .section-heading .display { font-size: clamp(1.7rem,5vw,5.
 .work-tile.with-art { display: grid; grid-template-columns: minmax(150px, .75fr) minmax(0, 1fr); }
 .tile-art { background: var(--soft); }
 .tile-art img { height: 100%; min-height: 215px; object-fit: cover; }
-.work-tile.with-art.with-translation-cover {
+.work-tile.with-art.with-compact-cover {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px 22px;
   padding: clamp(13px, 2.3vw, 24px);
 }
-.with-translation-cover .tile-art {
+.with-compact-cover .tile-art {
   flex: 0 1 15rem;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
   border-radius: 8px;
 }
-.with-translation-cover .tile-art img { height: auto; min-height: 0; aspect-ratio: 16 / 9; object-fit: contain; }
-.with-translation-cover .tile-body { flex: 1 1 18rem; min-width: 0; padding: 0; }
+.with-compact-cover .tile-art img { height: auto; min-height: 0; aspect-ratio: 16 / 9; object-fit: contain; }
+.with-compact-cover .tile-body { flex: 1 1 18rem; min-width: 0; padding: 0; }
 .tile-body { padding: clamp(17px, 2.3vw, 27px); }
 .tile-body > .meta { color: var(--section); font-size: .69rem; }
 .tile-body > .meta span { color: var(--muted); }
@@ -320,8 +319,7 @@ html:lang(ru) .inner-page[data-section="create"] .page-heading .display { font-s
 @media (max-width: 430px) {
   html:lang(ru) .hero-nav { grid-template-columns: .8fr 1.4fr 1fr; }
   html:lang(ru) .hero-nav a { justify-content: center; padding-inline: 4px; }
-  html:lang(ru) .hero-nav a > :is(span,svg),
-  html:lang(ru) .postcard-create .postcard-top :is(.postcard-index,svg) { display: none; }
+  html:lang(ru) .hero-nav a > :is(span,svg) { display: none; }
 }
 @media (max-width: 360px) {
   .shell { width: calc(100% - 26px); }

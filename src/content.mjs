@@ -68,7 +68,9 @@ export const copy = {
 const pageSlugs = { home:'', code:'code', create:'create', explore:'explore', about:'about', contact:'contact' };
 
 export const talk = {
-  id:'yandex-subbotnik', section:'create', type:'videos',
+  id:'yandex-subbotnik', section:'create', type:'videos', featured:true,
+  asset:'yandex-subbotnik', assetSize:[1280,720],
+  cardTitle:{ en:'Automating translations', ru:'Автоматизируем переводы' },
   en:['3,500 Keys Later: Automating Translations','Talk at Yandex Subbotnik'],
   ru:['3500 ключей спустя: автоматизируем переводы','Выступление на Субботнике Яндекса'],
   url:'https://www.youtube.com/watch?v=SER4n689vW0',
@@ -76,7 +78,7 @@ export const talk = {
 
 export const works = [
   {
-    id:'localization', section:'create', type:'writing', asset:'create', assetSize:[1672,941],
+    id:'localization', section:'create', type:'writing', featured:true, asset:'create', assetSize:[1672,941],
     url:'https://habr.com/ru/companies/yandex/articles/1019008/',
     cardTitle:{ en:'3,500 translation keys', ru:'3500 ключей переводов' },
     tags:['i18n','CI/CD','Yandex Go'],
@@ -84,8 +86,9 @@ export const works = [
     ru:['Как мы потеряли 3500 ключей и вновь нашли их: локализуем приложение без ручного труда','Как мы автоматизировали жизненный цикл ключей переводов в Яндекс Go и сделали сроки их доставки предсказуемыми.'],
   },
   {
-    id:'fsd', section:'create', type:'writing',
+    id:'fsd', section:'create', type:'writing', featured:true, asset:'fsd', assetSize:[700,390],
     url:'https://habr.com/ru/articles/795823/',
+    cardTitle:{ en:'Hi, I’m FSD!', ru:'Привет, я FSD!' },
     tags:['Feature-Sliced Design','React','TypeScript'],
     en:['Hi, I’m FSD. How can I help?','What made us try Feature-Sliced Design and how we changed the way we organized the frontend.'],
     ru:['Привет, я FSD, чем могу помочь?','Почему мы попробовали Feature-Sliced Design и как поменяли структуру фронтенд-проекта.'],

@@ -49,6 +49,7 @@ const action = (url, label, arrow = 'arrow') => `<a class="action" href="${url}"
 const slug = index => `chapter-${index + 1}`;
 const formatDate = date => new Intl.DateTimeFormat(locale, { month:'long', year:'numeric', timeZone:'UTC' }).format(new Date(date + '-01'));
 const workType = work => work.type === 'videos' ? t.video : work.url ? t.article : work.type === 'projects' ? t.project : t.note;
+const workSource = work => work.type === 'videos' ? 'YouTube' : work.url ? 'Habr' : '';
 const worksIn = key => works.filter(work => work.section === key);
 const { email } = profile;
 const tags = values => `<p class="tags">${values.map(value => `<span>${value}</span>`).join('')}</p>`;
@@ -90,14 +91,12 @@ function cover(asset, size, loading = 'lazy', alt = '') {
   return `<img src="${assetPath(asset)}" alt="${alt}" width="${width}" height="${height}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} data-ledge>`;
 }
 
-function card(key) {
-  const section = sections[key];
-  const work = worksIn(key)[0];
-  const title = work?.cardTitle?.[locale] || work?.[locale][0] || t.projects;
-  const href = work ? workLink(work) : pageLink(key);
-  return `<a class="postcard postcard-${key}" href="${href}" ${work?.url ? outbound : ''} aria-label="${section.number} ${section[locale]} · ${title}">
-    <span class="postcard-top"><span><span class="postcard-index">${section.number} / </span>${section[locale]}</span>${icon('diagonal',19)}</span>
-    ${cover(work?.asset || 'code',work?.assetSize,'eager')}
+function card(work) {
+  const title = work.cardTitle?.[locale] || work[locale][0];
+  const source = workSource(work) || workType(work);
+  return `<a class="postcard postcard-${work.id}" href="${workLink(work)}" ${work.url ? outbound : ''} aria-label="${source} · ${title}">
+    <span class="postcard-top"><span>${source}</span>${icon(work.url ? 'diagonal' : 'arrow',19)}</span>
+    ${cover(work.asset,work.assetSize,'eager')}
     <span class="postcard-title">${title}</span>
   </a>`;
 }
@@ -106,9 +105,9 @@ function workTile(work) {
   const [title, description] = work[locale];
   const href = workLink(work);
   const isVideo = work.type === 'videos';
-  const source = isVideo ? 'YouTube' : work.url ? 'Habr' : '';
+  const source = workSource(work);
   const cta = isVideo ? t.watch : work.url ? t.full : work.type === 'projects' ? t.making : t.read;
-  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${work.id === 'localization' ? 'with-translation-cover' : ''}">
+  return `<article class="work-tile ${work.asset ? 'with-art' : ''} ${work.id === 'first-site' ? 'with-banner' : ''} ${work.asset && work.section === 'create' ? 'with-compact-cover' : ''}">
     ${work.asset ? `<a class="tile-art" href="${href}" ${work.url ? outbound : ''} tabindex="-1" aria-hidden="true">${cover(work.asset,work.assetSize)}</a>` : ''}
     <div class="tile-body"><p class="meta">${workType(work)}${source ? ` · ${source}` : ''}</p>
     <h3><a href="${href}" ${work.url ? outbound : ''}>${title}</a></h3>${isVideo ? '' : `<p>${description}</p>`}
@@ -143,7 +142,7 @@ function home() {
     <div class="hero-art">
       <div class="art-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <span class="art-caption meta">${icon('grid',13)}${t.featured}</span>
-      ${Object.keys(sections).map(card).join('')}
+      ${works.filter(work => work.featured).map(card).join('')}
       <span class="art-bottom" aria-hidden="true">${icon('star',27)}</span>
     </div>
     <nav class="hero-nav" aria-label="${t.work}">${Object.entries(sections).map(([key,section]) =>

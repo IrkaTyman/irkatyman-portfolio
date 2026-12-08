@@ -77,7 +77,7 @@
   --draw-cursor: #594632aa;
 }
 
-[data-theme="light"] :is(.postcard-code, .postcard-create) img,
+[data-theme="light"] :is(.postcard-localization, .postcard-fsd) img,
 [data-theme="light"] [data-section="create"] .tile-art img {
   filter: saturate(.68);
 }
@@ -319,7 +319,7 @@
   box-shadow: 4px 6px #0e0411, 8px 11px var(--swag-tape), 0 17px 30px #000b;
 }
 
-[data-theme="swag"] .postcard-code {
+[data-theme="swag"] .postcard-localization {
   --swag-width: 37%;
   --swag-padding: 7px;
   --swag-corners: 4px 13px 8px 2px;
@@ -329,7 +329,7 @@
   --left: 4%;
 }
 
-[data-theme="swag"] .postcard-create {
+[data-theme="swag"] .postcard-fsd {
   --swag-width: 31%;
   --swag-padding: 11px;
   --swag-corners: 3px 4px 20px 8px;
@@ -339,7 +339,7 @@
   --left: 35%;
 }
 
-[data-theme="swag"] .postcard-explore {
+[data-theme="swag"] .postcard-yandex-subbotnik {
   --swag-width: 39%;
   --swag-padding: 8px;
   --swag-corners: 12px 3px 4px 14px;
@@ -350,12 +350,8 @@
 }
 
 [data-theme="swag"] .postcard img {
-  aspect-ratio: 1.48;
   border-radius: 1px 5px 3px 4px;
 }
-
-[data-theme="swag"] .postcard-create img { aspect-ratio: 16 / 9; }
-[data-theme="swag"] .postcard-explore img { aspect-ratio: 1.79; }
 
 [data-theme="swag"] .postcard-title {
   padding-top: 6px;
@@ -478,9 +474,9 @@
     transform: translateY(var(--swag-drop)) rotate(var(--angle));
   }
 
-  [data-theme="swag"] .postcard-code { --swag-drop: 3px; --angle: -4deg; }
-  [data-theme="swag"] .postcard-create { --swag-drop: 0px; --angle: 3deg; }
-  [data-theme="swag"] .postcard-explore { --swag-drop: 10px; --angle: -2deg; }
+  [data-theme="swag"] .postcard-localization { --swag-drop: 3px; --angle: -4deg; }
+  [data-theme="swag"] .postcard-fsd { --swag-drop: 0px; --angle: 3deg; }
+  [data-theme="swag"] .postcard-yandex-subbotnik { --swag-drop: 10px; --angle: -2deg; }
   [data-theme="swag"] .postcard-top { gap: 2px; }
   [data-theme="swag"] .postcard-top svg { width: 10px; }
   [data-theme="swag"] .hero-nav { margin: 4px 0 0; gap: 8px; }

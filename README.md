@@ -20,7 +20,7 @@ Playwright запускает отдельный локальный сервер
 
 ## Изображения
 
-Обложка `code.webp` создана в ImageGen для прототипа. Для `create.webp` в ImageGen обновлена иллюстрация из [статьи о ключах перевода](https://habr.com/ru/companies/yandex/articles/1019008/). `first-site.webp` — фрагмент скриншота первого сайта Ирины. `about-portrait.webp` — фото для страницы «Обо мне» с кадрированием в CSS.
+Обложка `code.webp` создана в ImageGen для прототипа. Для `create.webp` в ImageGen обновлена иллюстрация из [статьи о ключах перевода](https://habr.com/ru/companies/yandex/articles/1019008/). `fsd.webp` — схема из [статьи про FSD](https://habr.com/ru/articles/795823/). `yandex-subbotnik.webp` — обложка [выступления на YouTube](https://www.youtube.com/watch?v=SER4n689vW0). `first-site.webp` — фрагмент скриншота первого сайта Ирины. `about-portrait.webp` — фото для страницы «Обо мне» с кадрированием в CSS.
 
 <details>
 <summary>Промпты ImageGen</summary>
